@@ -1,0 +1,8 @@
+Finding,Result,Evidence
+Best Overall Model,Random Forest + P1,Highest validation Macro-F1: 0.7873
+Scaling Effect,Strong improvement for SVM,Macro-F1 increased from 0.5454 to 0.7798
+Logistic Regression,Scaling had almost no effect,P1 and P2 Macro-F1 were 0.7809 and 0.7806
+Outlier Handling,No meaningful improvement observed,P3 did not outperform P2
+Random Forest,Relatively insensitive to preprocessing,Similar validation performance across pipelines
+Overfitting,Random Forest showed the largest gap,Mean train-validation Macro-F1 gap was approximately 0.213
+Final Test Performance,Random Forest + P1,"Accuracy: 0.8499, Macro-F1: 0.7851, ROC-AUC: 0.8995"
