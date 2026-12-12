@@ -27,7 +27,21 @@ The dataset was prepared using the following steps:
 ### Data Availability
 
 The original and cleaned dataset files are not included in this repository.
+### Licence and Attribution
 
+The Adult dataset is provided by the UCI Machine Learning Repository.
+
+**Dataset citation:**
+
+Becker, B. and Kohavi, R. (1996). Adult. UCI Machine Learning Repository.
+
+https://doi.org/10.24432/C5XW20
+
+Refer to the UCI dataset page for the applicable dataset terms and usage information:
+
+https://archive.ics.uci.edu/dataset/2/adult
+
+This project does not claim ownership of the original dataset. The dataset is used for academic and educational purposes.
 Users should download the dataset directly from the UCI Machine Learning Repository and follow the preparation steps documented in the project notebooks.
 
 ### Data Usage
