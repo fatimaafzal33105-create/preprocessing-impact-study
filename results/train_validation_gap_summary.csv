@@ -1,0 +1,12 @@
+,,Accuracy Gap,Accuracy Gap,Macro-F1 Gap,Macro-F1 Gap
+,,mean,std,mean,std
+Model,Pipeline,,,,
+Logistic Regression,P1,0.0014,0.0037,0.001,0.0051
+Logistic Regression,P2,0.0015,0.0036,0.0011,0.005
+Logistic Regression,P3,0.0014,0.005,0.0007,0.0071
+Random Forest,P1,0.1473,0.0021,0.2126,0.0031
+Random Forest,P2,0.1473,0.0022,0.2127,0.0033
+Random Forest,P3,0.148,0.0032,0.2136,0.0047
+SVM,P1,-0.0005,0.0018,-0.0022,0.0067
+SVM,P2,0.0146,0.0026,0.0209,0.0049
+SVM,P3,0.0167,0.0014,0.0239,0.003

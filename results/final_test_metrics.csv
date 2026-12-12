@@ -1,0 +1,2 @@
+Model,Pipeline,Seed,Test Accuracy,Test Macro-F1,Test ROC-AUC
+Random Forest,P1,0,0.849870342568582,0.785076959179102,0.899494249542176

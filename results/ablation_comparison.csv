@@ -1,0 +1,13 @@
+Model,Configuration,Mean Macro-F1,Std Macro-F1
+Logistic Regression,A1 - No Scaling,0.7721,0.0046
+Logistic Regression,A2 - No IQR,0.7723,0.0038
+Logistic Regression,A3 - No Log,0.7796,0.0035
+Logistic Regression,P3 Full,0.772,0.0045
+Random Forest,A1 - No Scaling,0.7859,0.0043
+Random Forest,A2 - No IQR,0.7885,0.0019
+Random Forest,A3 - No Log,0.7857,0.0032
+Random Forest,P3 Full,0.7863,0.0046
+SVM,A1 - No Scaling,0.7306,0.0118
+SVM,A2 - No IQR,0.7765,0.0038
+SVM,A3 - No Log,0.7797,0.0037
+SVM,P3 Full,0.7772,0.002
