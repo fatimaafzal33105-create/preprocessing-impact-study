@@ -6,13 +6,33 @@ A controlled comparison of scaling and outlier handling across Logistic Regressi
 
 This project investigates how different preprocessing choices affect the performance of three machine learning models on the Adult Income dataset.
 
-We compare three preprocessing pipelines under the same experimental setup to understand whether scaling, outlier handling, and log transformation improve classification performance.
+We compare three preprocessing pipelines under the same experimental setup to understand whether feature scaling, outlier handling, and log transformation improve classification performance.
 
-## Research Question
+**Research Question:**
 
 How do feature scaling and outlier handling affect Logistic Regression, SVM, and Random Forest on the Adult Income dataset?
 
+## Project Details
+
+- **Course:** CS-451 Artificial Intelligence
+- **Project Track:** Track A - Research and Development
+- **Institution:** International Islamic University Islamabad
+- **Instructor:** Dr. Ahmad Mustafa
+
+## Team
+
+- Fatima Afzal
+- Zainab Bilal
+
+## Live Demo
+
+[Open the Streamlit Application](https://preprocessing-impact-study.streamlit.app/)
+
+The application allows users to explore the experimental results, compare preprocessing pipelines, view analysis and visualizations, and test the final trained model using custom input values.
+
 ## Models
+
+The project evaluates three machine learning models:
 
 - Logistic Regression
 - Support Vector Machine (SVM)
@@ -28,18 +48,18 @@ How do feature scaling and outlier handling affect Logistic Regression, SVM, and
 
 ## Experimental Design
 
-- Dataset: UCI Adult / Census Income Dataset
+- **Dataset:** UCI Adult / Census Income Dataset
 - Three machine learning models
 - Three preprocessing pipelines
-- Five random seeds
+- Five random seeds: 0, 1, 2, 3, and 4
 - 45 main experimental runs
-- Stratified training, validation, and test splits
-- Primary evaluation metric: Macro-F1
+- Stratified training, validation, and test splits (70/15/15)
+- **Primary evaluation metric:** Macro-F1
 - Additional metrics: Accuracy and ROC-AUC
 
 The SVM was trained on a stratified subset of 15,000 training records to manage computational cost. Logistic Regression and Random Forest used the full training data.
 
-The test set was kept separate from the main experiments and used for final evaluation.
+The test set was kept separate from the main experiments and used for final model evaluation.
 
 ## Main Analysis
 
@@ -54,13 +74,43 @@ The project includes:
 - Training and validation performance gaps
 - Final evaluation on the held-out test set
 
+## Key Findings
+
+- Feature scaling substantially improved SVM performance.
+- Logistic Regression showed little improvement from scaling.
+- Random Forest was relatively insensitive to feature scaling.
+- IQR clipping and log transformation did not consistently improve model performance.
+- Random Forest with P1 achieved the best final test performance among the evaluated models.
+
+### Final Test Performance
+
+The selected final model was Random Forest with preprocessing pipeline P1.
+
+| Metric | Result |
+|---|---:|
+| Accuracy | 0.8499 |
+| Macro-F1 | 0.7851 |
+| ROC-AUC | 0.8995 |
+
+These results were obtained using the held-out test set.
+
+## Limitations
+
+- The experiments use only the Adult Income dataset, so the findings may not generalize to other datasets.
+- SVM was trained on a stratified subset of 15,000 records due to computational constraints.
+- The project evaluates selected preprocessing techniques and does not cover every possible scaling or outlier-handling method.
+- Subgroup analysis describes model performance on this dataset and does not establish causation or discrimination.
+- The final results depend on the dataset, selected models, preprocessing configurations, and experimental setup.
+
 ## Dataset
 
-The project uses the Adult Income dataset from the UCI Machine Learning Repository.
+The project uses the Adult Income dataset from the [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/2/adult).
 
-The dataset contains approximately 48,842 records and 14 original input attributes. The target variable represents whether an individual's income is above or below $50,000.
+The dataset contains approximately 48,842 records and 14 original input attributes. The target variable represents whether an individual's annual income is above or below $50,000.
 
-The dataset is not included in this repository. Users must obtain the dataset separately and follow the preparation steps documented in the notebooks.
+The dataset is not included in this repository. Users must obtain it separately and follow the preparation steps documented in the first notebook.
+
+Refer to `data/README.md` for dataset source information and licensing details.
 
 ## Technologies
 
@@ -68,6 +118,7 @@ The dataset is not included in this repository. Users must obtain the dataset se
 - Pandas and NumPy
 - Scikit-learn
 - Matplotlib
+- Seaborn
 - Jupyter Notebook / Google Colab
 - Streamlit
 - Git and GitHub
@@ -87,7 +138,7 @@ preprocessing-impact-study/
 │   └── README.md
 │
 ├── models/
-│   └── final_model.joblib
+│   └── README.md
 │
 ├── notebooks/
 │   ├── 01_dataset_exploration_and_preparation.ipynb
@@ -105,35 +156,73 @@ preprocessing-impact-study/
     ├── subgroup_summary.csv
     ├── train_validation_gap_summary.csv
     ├── final_test_metrics.csv
+    ├── final_test_confusion_matrix.csv
     ├── final_model_comparison.csv
     ├── final_results_summary.csv
-    └── [result visualizations]
+    └── result visualizations
 ```
 
-Some files in this structure will be added as the repository is prepared for deployment.
+The trained model is distributed separately through the GitHub Release because of its file size.
+
+### Download the Trained Model
+
+[Download final_model.joblib](https://github.com/fatimaafzal33105-create/preprocessing-impact-study/releases/download/v1.0/final_model.joblib)
+
+## Setup and Installation
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/fatimaafzal33105-create/preprocessing-impact-study.git
+cd preprocessing-impact-study
+```
+
+### 2. Create a Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+Activate it:
+
+**Windows:**
+
+```bash
+venv\Scripts\activate
+```
+
+**Linux / macOS:**
+
+```bash
+source venv/bin/activate
+```
+
+### 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
 
 ## Running the Project
 
-1. Clone the repository.
-2. Install the required Python packages using `requirements.txt`.
-3. Obtain the Adult Income dataset and follow the preparation steps in the first notebook.
-4. Open the notebooks in order to reproduce the experiments.
-5. Run the Streamlit application using:
+### Run the Streamlit Application
 
 ```bash
 streamlit run app.py
 ```
 
-## Team
+### Reproduce the Experiments
 
-- Fatima Afzal
-- Zainab Bilal
+1. Obtain the Adult Income dataset from UCI.
+2. Follow the data preparation instructions in the first notebook.
+3. Open the notebooks in the `notebooks/` directory.
+4. Run the notebooks in numerical order, from 01 to 06.
+5. Review the generated experimental results and visualizations.
 
-**Course:** CS-451 Artificial Intelligence  
-**Institution:** International Islamic University Islamabad  
-**Project Track:** Track A - Research and Development  
-**Instructor:** Dr. Ahmad Mustafa
+## AI Use Statement
+
+AI tools were used to assist with code explanations, debugging, development support, and documentation. The team reviewed the implementation, conducted the experiments, analysed the results, and verified the final project outputs.
 
 ## Project Status
 
-Experimental analysis and final model evaluation have been completed. Repository organization and Streamlit deployment are in progress.
+Experimental analysis, final model evaluation, and Streamlit deployment have been completed. The repository contains the project notebooks, experimental results, trained model download information, and supporting files.
