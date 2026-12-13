@@ -30,6 +30,14 @@ How do feature scaling and outlier handling affect Logistic Regression, SVM, and
 
 The application allows users to explore the experimental results, compare preprocessing pipelines, view analysis and visualizations, and test the final trained model using custom input values.
 
+
+## Demo Video
+
+[Watch the Project Demonstration](https://drive.google.com/file/d/1j3viON2Zbf657PRqbVFP0Tf30a5jn6X0/view?usp=sharing)
+
+The video demonstrates the deployed Streamlit application, experimental results, visualizations, and income prediction feature.
+
+
 ## Models
 
 The project evaluates three machine learning models:
